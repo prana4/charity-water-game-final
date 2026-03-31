@@ -3,114 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Echoes Before Dawn</title>
+    <title>Echoes Before Dawn | charity: water</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="screen start-screen">
-        <!-- Background elements -->
+        <!-- Animated stars -->
         <div class="stars">
-            <div class="star" style="top: 8%; left: 10%;"></div>
-            <div class="star" style="top: 16%; right: 15%;"></div>
-            <div class="star" style="top: 24%; left: 33%;"></div>
+            <div class="star" style="top:8%;left:10%;animation-delay:0s"></div>
+            <div class="star" style="top:16%;right:15%;animation-delay:0.5s"></div>
+            <div class="star" style="top:12%;left:33%;animation-delay:1s"></div>
+            <div class="star" style="top:6%;left:55%;animation-delay:1.5s"></div>
+            <div class="star" style="top:22%;right:30%;animation-delay:0.8s"></div>
+            <div class="star" style="top:18%;left:70%;animation-delay:1.2s"></div>
+            <div class="star" style="top:5%;right:45%;animation-delay:0.3s"></div>
         </div>
-        
+
         <div class="moon"></div>
-        
+
+        <!-- Layered mountains -->
         <div class="mountains">
-            <div class="mountain back"></div>
-            <div class="mountain front"></div>
+            <svg class="mtn-svg mtn-far" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <polygon points="0,200 200,60 400,140 650,20 900,110 1100,40 1300,90 1440,50 1440,200" fill="rgba(15,30,55,0.6)"/>
+            </svg>
+            <svg class="mtn-svg mtn-mid" viewBox="0 0 1440 180" preserveAspectRatio="none">
+                <polygon points="0,180 150,80 350,130 600,30 850,120 1050,50 1250,100 1440,60 1440,180" fill="rgba(10,20,35,0.8)"/>
+            </svg>
             <div class="mist"></div>
         </div>
-        
+
+        <!-- Village silhouette -->
         <div class="village">
             <div class="house">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
                 </svg>
                 <div class="window-glow"></div>
             </div>
         </div>
-        
+
         <div class="ground"></div>
-        
+
         <!-- Top bar -->
-        <div class="top-bar">
+        <header class="top-bar">
             <div class="logo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                </svg>
-                <span>charity: water</span>
+              <img src="img/cw_logo.png" alt="charity: water logo" height="28">
+              <span>charity: water</span>
             </div>
-            <a href="https://charitywater.org" target="_blank" class="charity-link">charitywater.org</a>
-        </div>
-        
+            <a href="https://charitywater.org" target="_blank" class="charity-link">charitywater.org ↗</a>
+        </header>
+
         <!-- Main content -->
-        <div class="content">
-            <h1 class="title">Echoes Before Dawn</h1>
-            
-            <div class="diamond-divider"></div>
-            
+        <main class="content">
+            <div class="eyebrow">A charity: water experience</div>
+            <h1 class="title">Echoes Before<br>Dawn</h1>
+
+            <div class="orn">
+                <div class="orn-line"></div>
+                <div class="orn-diamond"></div>
+                <div class="orn-line"></div>
+            </div>
+
             <div class="cards">
                 <div class="card">
-                    <h2>The Story</h2>
-                    <p class="italic">Before sunrise, water must reach the village. Guide the flow through pools—some add, some drain. Choose your path wisely.</p>
+                    <div class="card-label">The Story</div>
+                    <p><em>Amara's village runs dry every season. Each dawn she traces glowing pools, building enough flow to reach home — before the sun rises.</em></p>
                 </div>
-                
+
                 <div class="card">
-                    <h2>How to Play</h2>
-                    <ol class="how-to-play">
-                        <li>1. Start at the Spring</li>
-                        <li>2. Tap glowing pools to change flow</li>
-                        <li>3. Reach ≥80 before sunrise</li>
-                    </ol>
+                    <div class="card-label">How to Play</div>
+                    <p>Flow starts at <strong>30</strong> · Tap adjacent pools to add or subtract flow<br>
+                    Reach the village before sunrise · Tap a pool again to undo</p>
                 </div>
             </div>
-            
+
+            <!-- Difficulty selector -->
+            <div class="difficulty-section">
+                <div class="diff-label">Choose Difficulty</div>
+                <div class="diff-buttons">
+                    <button class="diff-btn" data-mode="easy" onclick="selectDifficulty('easy')">
+                        <span class="diff-name">Easy</span>
+                        <span class="diff-desc">90s · reach ≥70</span>
+                    </button>
+                    <button class="diff-btn active" data-mode="normal" onclick="selectDifficulty('normal')">
+                        <span class="diff-name">Normal</span>
+                        <span class="diff-desc">60s · reach ≥80</span>
+                    </button>
+                    <button class="diff-btn" data-mode="hard" onclick="selectDifficulty('hard')">
+                        <span class="diff-name">Hard</span>
+                        <span class="diff-desc">40s · reach ≥100</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Legend -->
             <div class="legend">
                 <div class="legend-item">
-                    <div class="icon-circle blue">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                        </svg>
-                    </div>
+                    <div class="icon-circle blue">💧</div>
                     <span>Spring</span>
                 </div>
-                
                 <div class="legend-item">
-                    <div class="icon-circle green">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <span>+ pool</span>
+                    <div class="icon-circle green">+</div>
+                    <span>Adds flow</span>
                 </div>
-                
                 <div class="legend-item">
-                    <div class="icon-circle red">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <span>− pool</span>
+                    <div class="icon-circle red">−</div>
+                    <span>Drains flow</span>
                 </div>
-                
                 <div class="legend-item">
-                    <div class="icon-circle orange">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        </svg>
-                    </div>
-                    <span>Village ≥80</span>
+                    <div class="icon-circle gold">🏘</div>
+                    <span>Village</span>
                 </div>
             </div>
-            
-            <a href="game.html" class="cta-button">Begin the Journey</a>
-            
-            <p class="footer-text">Inspired by the mission of charitywater.org</p>
-        </div>
+
+            <button class="cta-button" onclick="startGame()">Begin the Journey</button>
+            <p class="footer-text">Inspired by the mission of <a href="https://charitywater.org" target="_blank">charitywater.org</a></p>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="logo">
+        <img src="cw_logo.png" alt="charity: water logo" height="28">
+      </div>
+                <div class="footer-links">
+                    <a href="https://charitywater.org" target="_blank">Website</a>
+                    <a href="https://www.charitywater.org/donate" target="_blank">Donate</a>
+                    <a href="https://www.charitywater.org/our-work" target="_blank">Our Work</a>
+                </div>
+                <p class="footer-copy">Built to raise awareness for the global water crisis.</p>
+            </div>
+        </footer>
     </div>
+
+    <script>
+        let selectedMode = 'normal';
+
+        function selectDifficulty(mode) {
+            selectedMode = mode;
+            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+        }
+
+        function startGame() {
+            localStorage.setItem('gameMode', selectedMode);
+            window.location.href = 'game.html';
+        }
+    </script>
 </body>
 </html>
